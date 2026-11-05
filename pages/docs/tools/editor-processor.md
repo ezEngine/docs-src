@@ -17,7 +17,7 @@ ezEditorProcessor.exe -project "C:/dev/MyGame" -transform Default
 | `-resave` | Resaves all assets. |
 | `-compile` | Generates and compiles the project's C++ plugin. |
 | `-recompile` | Like `-compile`, but re-runs CMake and compiles unconditionally. Needed when source files were added, removed or renamed, which `-compile` does not notice. |
-| `-export <path>` | [Exports](../shipping/project-export.md) the project into the given absolute directory. The directory is deleted first, an `ExportLog.txt` is written into it. |
+| `-export <path>` | [Exports](../shipping/project-export.md) the project into the given absolute directory. The directory is deleted first. |
 | `-outputDir <path>` | Where logs, profiling data and crash dumps are written. |
 | `-profiling` | Writes profiling information into the output directory. |
 

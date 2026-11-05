@@ -14,7 +14,7 @@ For convenience, in the editor you can give a name to each layer. The name is ir
 
 ![Collision layer config](../media/jolt-settings.png)
 
-Under *Project > Plugin Settings > Jolt Project Settings...* you can configure the Jolt collision layers, as seen above.
+Under *Project > Plugin Settings > Jolt Project Settings...* you can configure the Jolt collision layers, as seen above. The same dialog also configures [weight categories](../concepts/weights-forces.md#weight-categories) and [impulse types](../concepts/weights-forces.md#impulse-types).
 
 ## Physics Actors and Shapes
 
@@ -30,3 +30,4 @@ However, in raycasts and shape queries you can additionally provide other option
 
 * [Jolt Integration](../jolt-overview.md)
 * [Jolt Collision Meshes](jolt-collision-meshes.md)
+* [Weights and Forces](../concepts/weights-forces.md)

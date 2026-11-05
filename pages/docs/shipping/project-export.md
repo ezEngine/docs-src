@@ -16,18 +16,38 @@ Select an output folder and click **Export Project**.
 
 The options are:
 
-* **Compile C++ Plugin** builds the project's [C++ code](../custom-code/cpp/cpp-overview.md) before exporting. Disabled for projects that have no C++ plugin.
-* **Transform all Assets** makes sure that the [asset](../assets/assets-overview.md) outputs are up-to-date, since only those are exported, not the source assets.
-* **Create Launch Scripts** writes `.bat` files for launching the exported project (see below).
-* **Open Output Folder** opens the output folder in the file browser, once the export finished.
+* **Compile C++ Plugin** builds the project's [C++ code](../custom-code/cpp/cpp-overview.md) before exporting.
+* **Transform all Assets** makes sure that the [asset](../assets/assets-overview.md) outputs are up-to-date.
+* **Run Post-Export Script** runs the project's [post-export script](#post-export-script), if available.
 
-The state of these options is kept until the editor is closed.
+In case there were any issues, they are written to the log widget.
 
 ### Launch Scripts
 
 If the project has its own game executable, which the [C++ project generation](../custom-code/cpp/cpp-project-generation.md) sets up, a single `.bat` file for launching that executable is created. The executable is also added to the exported binaries automatically, and [ezPlayer](../tools/player.md) is not exported in this case.
 
 Otherwise the export generates one `.bat` file for every scene in your project. These scripts launch the respective scene with [ezPlayer](../tools/player.md).
+
+## Post-Export Script
+
+To run custom logic on the exported files, for example to remove the launch scripts or to create an archive, add a script named `PostExport` to the `Editor` folder of your project. Files in that folder aren't exported, so the script doesn't end up in your package.
+
+| Platform | Supported scripts |
+| --- | --- |
+| Windows | `PostExport.py`, `PostExport.ps1` |
+| Other | `PostExport.py`, `PostExport.ps1`, `PostExport.sh` |
+
+You should really only have one export script for all platforms, so a single Python or PowerShell script is recommended to handle all platforms.
+
+The script runs after all files were exported, with the output folder as its working directory. It receives these environment variables:
+
+* `EZ_EXPORT_DIR` is the output folder.
+* `EZ_PROJECT_DIR` is the project folder.
+* `EZ_ASSET_PROFILE` is the name of the exported asset profile.
+
+The export waits for the script and it can't be canceled. Everything the script prints is added to the export log, once it has finished, with anything written to `stderr` counting as a warning. If the script returns a non-zero exit code, the export counts as failed, but the exported files stay in the output folder.
+
+For an example, see `Editor/PostExport.py` in the [Crazy Ball sample](../../samples/crazyball.md). It keeps only the launch script for the main scene and renames it to *Play Crazy Ball.bat*.
 
 ## Configuring Project Export
 
@@ -66,7 +86,6 @@ Each line in the file represents one file path pattern:
 
 * Which DLLs are exported is not determined by analyzing what the game actually uses. The core engine DLLs listed in `CommonBinaries.ezExportFilter` are always included, plus the DLLs of the [engine plugins](../projects/plugin-selection.md) that are selected for the project, along with the dependencies their plugin bundles declare. Edit your `ProjectBinaries.ezExportFilter` to add or remove files.
 * The exported package contains no [shader cache](polishing-your-game.md), so shaders are compiled on the machine of every player, during the first launch.
-* You currently can't automatically execute custom logic (C++ code, or a script) to finalize the package.
 
 ## See Also
 

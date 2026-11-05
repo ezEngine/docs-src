@@ -52,7 +52,7 @@ If the [FMOD Integration](../sound/fmod/fmod-overview.md) is enabled, *Project >
 
 ## Jolt
 
-If the [Jolt Physics Integration](../physics/jolt/jolt-overview.md) is enabled, *Project > Plugin Settings > Jolt Project Settings...* will be available to configure the [collision layers](../physics/jolt/collision-shapes/jolt-collision-layers.md).
+If the [Jolt Physics Integration](../physics/jolt/jolt-overview.md) is enabled, *Project > Plugin Settings > Jolt Project Settings...* will be available to configure the [collision layers](../physics/jolt/collision-shapes/jolt-collision-layers.md), [weight categories](../physics/jolt/concepts/weights-forces.md#weight-categories) and [impulse types](../physics/jolt/concepts/weights-forces.md#impulse-types).
 
 ## Video
 

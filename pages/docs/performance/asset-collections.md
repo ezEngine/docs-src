@@ -28,7 +28,7 @@ To prevent this, you can create a collection with all the assets that you consid
 
 ## Referencing Assets by Name
 
-Usually, if you want to load a resource from code, you need to know the [asset GUID](../assets/assets-overview.md#asset-guid). If you loaded that asset through a collection, and the collection gave a *name* to that asset, you can also load that asset by that name instead. See the code of the [Asteroids sample](../../samples/asteroids.md) as an example.
+Usually, if you want to load a resource from code, you need to know the [asset GUID](../assets/assets-overview.md#asset-guid). If you loaded that asset through a collection, and the collection gave a *name* to that asset, you can also load that asset by that name instead.
 
 Not only can this be more convenient, it also allows you to switch which asset will be loaded under the given name, by modifying the collection, or even by having multiple collections, and loading one or another.
 

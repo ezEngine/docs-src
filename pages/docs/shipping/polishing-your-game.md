@@ -56,11 +56,11 @@ Two things make the world visibly appear piece by piece after the loading screen
 
 **Assets are loaded on demand.** To load the assets of a scene up front, create an [asset collection](../performance/asset-collections.md) with the same name as the scene. It is then used as the preload collection for that scene and all its assets are loaded while the loading screen is displayed.
 
-## Export Options
+## Export Contents
 
-The [project export dialog](project-export.md) has options that matter for a final package:
+These things about the [project export](project-export.md) matter for a final package:
 
-* **Create Launch Scripts** writes the `.bat` files for starting the game. For a package that is distributed to players, these are usually not wanted, since the executable can be started directly.
+* The export always writes `.bat` files for starting the game. For a package that is distributed to players, these are usually not wanted, since the executable can be started directly. To delete them automatically, use a [post-export script](project-export.md#post-export-script).
 * The `ProjectBinaries.ezExportFilter` and `ProjectData.ezExportFilter` files in your project folder control which files end up in the package. Besides the core engine DLLs, the DLLs of all selected engine plugins are exported, whether the game actually uses them or not, so this is the place to remove the ones that you don't need.
 
 ## See Also

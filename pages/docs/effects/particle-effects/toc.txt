@@ -7,3 +7,4 @@ behaviors
 particle-renderers.md
 particle-effect-component.md
 particle-attractor-component.md
+particle-area-components.md

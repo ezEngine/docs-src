@@ -2,6 +2,8 @@
 
 This page lists and describes all *particle initializers*.
 
+The box, sphere and cylinder position initializers can take their shape from a [particle area component](particle-area-components.md) in the scene, instead of from their own properties. To do so, enable their `UseSpawnArea` property.
+
 ## Box Position Initializer
 
 Initializes a particle's position to a random point within a box shape.
@@ -31,6 +33,29 @@ Optional names of [effect parameters](particle-effects-overview.md#effect-parame
 **Note:** Scaling the volume will change particle density. See the [box position initializer](#box-position-initializer) for details.
 
 <video src="media/cylinder-position-init.webm" width="500" height="500" autoplay loop></video>
+
+## Mesh Position Initializer
+
+Initializes a particle's position to a random point on the surface of a mesh, for effects such as a burning or disintegrating body. Spawn positions are distributed uniformly over the surface, independent of how densely the mesh is tessellated.
+
+<video src="media/mesh-initializer.mp4" autoplay loop></video>
+
+A particle system with this initializer doesn't emit any particles until the mesh is loaded.
+
+**UseOwnerMesh:** If enabled, the initializer uses the closest mesh on the object that the [particle effect component](particle-effect-component.md) is attached to, or on its parents.
+
+**Mesh:** The mesh to use if there is no owner mesh. This is also the mesh that the particle effect editor shows in its preview, at the location of the effect.
+
+**SetVelocity, Speed:** If enabled, the initializer will additionally set the particle's starting velocity. The velocity follows the mesh normal at the spawn position.
+
+**ReferenceArea:** If larger than zero, the spawn counts of the emitters apply to a mesh with this surface area in square meters. They are scaled by the actual surface area of the mesh, including its scale, so that larger meshes get proportionally more particles. The area is determined once, when the mesh is available, later changes of the mesh or its scale are ignored.
+
+### Animated Meshes
+
+If the owner mesh is skinned, particles spawn on the animated surface:
+
+* While the effect isn't visible, particles spawn on the last known pose, unless the effect itself pauses or stops anyway.
+* A mesh that has no pose at all uses its rest pose. This is also the case for skinned meshes set through the *Mesh* property.
 
 ## Sphere Position Initializer
 
@@ -97,6 +122,7 @@ Initializes a particle's velocity to a random up vector.
 ## See Also
 
 
+* [Particle Area Components](particle-area-components.md)
 * [Particle Effects](particle-effects-overview.md)
 * [Particle Behaviors](particle-behaviors.md)
 * [Particle Renderers](particle-renderers.md)

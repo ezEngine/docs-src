@@ -108,6 +108,8 @@ The light renderer treats each particle as a light source and thus illuminates t
 
 **Intensity:** The light intensity.
 
+**Scale Intensity By Alpha:** If enabled, the alpha value of the particle color, for example from a [color gradient behavior](behaviors/pb-color-gradient.md), scales the light intensity, so that lights can fade out together with the particle. If disabled, lights ignore alpha.
+
 **Percentage:** How many of the particles in the system should also be used as light sources. Typically you should only use 10% or so of the particles. Fewer lights is not only better for performance, it often also looks better, as there will be more contrast and flickering. Too many lights will result in constant brightness, making the effect less interesting.
 
 **Tint Color Param:** An optional [effect parameter](particle-effects-overview.md#effect-parameters) name. If set, the parameter is used to tint the color of the lights.

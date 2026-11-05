@@ -182,6 +182,7 @@
 ### [Particle Renderers](effects/particle-effects/particle-renderers.md)
 ### [Particle Effect Component](effects/particle-effects/particle-effect-component.md)
 ### [Particle Attractor Component](effects/particle-effects/particle-attractor-component.md)
+### [Particle Area Components](effects/particle-effects/particle-area-components.md)
 ## Post Processing
 ### [Volume Components](effects/post-processing/volume-components.md)
 ## Ropes

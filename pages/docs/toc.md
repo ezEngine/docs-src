@@ -82,6 +82,7 @@
 ### [Render Target Activator Component (TODO)](graphics/render-to-texture/render-target-activator-component.md)
 ### [Render to Texture (TODO)](graphics/render-to-texture/render-to-texture.md)
 ## Shaders
+### [Inverse Depth](graphics/shaders/inverse-depth.md)
 ### [Shader Debugging](graphics/shaders/shader-debugging.md)
 ### [Shader Material Sections](graphics/shaders/shader-material-sections.md)
 ### [Shader Permutation Variables](graphics/shaders/shader-permutation-variables.md)

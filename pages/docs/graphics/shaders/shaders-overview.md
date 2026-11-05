@@ -126,5 +126,6 @@ This section is only used when [creating a shader template](shader-templates.md#
 * [Shader Render State](shader-render-state.md)
 * [Shader Permutation Variables](shader-permutation-variables.md)
 * [Shader Resources](shader-resources.md)
+* [Inverse Depth](inverse-depth.md)
 * [ShaderCompiler](../../tools/shadercompiler.md)
 * [Render Pipeline](../render-pipeline/render-pipeline-overview.md)

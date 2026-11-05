@@ -77,11 +77,11 @@ The following variables are available in the **[RENDERSTATE]** section. Simply o
 
 * float **SlopeScaledDepthBias** = 0.0
 
-  Depth bias that scales with the polygon's slope. Useful for shadow mapping to reduce shadow acne on angled surfaces.
+  Depth bias that scales with the polygon's slope. Useful for shadow mapping to reduce shadow acne on angled surfaces. Positive values pull fragments towards the camera, see [Inverse Depth](inverse-depth.md).
 
 * int **DepthBias** = 0
 
-  Constant depth bias added to each fragment's depth value. Used together with `SlopeScaledDepthBias` for techniques like shadow mapping.
+  Constant depth bias added to each fragment's depth value. Used together with `SlopeScaledDepthBias` for techniques like shadow mapping. Positive values pull fragments towards the camera, see [Inverse Depth](inverse-depth.md).
 
 ### Depth-Stencil State
 
@@ -95,18 +95,18 @@ The following variables are available in the **[RENDERSTATE]** section. Simply o
 
   When `true`, fragments that pass the depth test write their depth value to the depth buffer. Typically disabled for transparent objects rendered after opaque geometry.
 
-* enum **DepthTestFunc** = CompareFunc_Less
+* enum **DepthTestFunc** = CompareFunc_Greater
 
-  Comparison function used for depth testing. The fragment passes if this comparison succeeds.
+  Comparison function used for depth testing. The fragment passes if this comparison succeeds. The engine uses [inverse depth](inverse-depth.md), so larger values are closer to the camera. Material shaders that include `MaterialState.h` use `CompareFunc_GreaterEqual`.
 
   ```cpp
   DepthTestFunc = CompareFunc_Never         // Never pass (no fragments rendered)
-  DepthTestFunc = CompareFunc_Less          // Pass if closer than depth buffer (default)
+  DepthTestFunc = CompareFunc_Less          // Pass if farther than depth buffer
   DepthTestFunc = CompareFunc_Equal         // Pass if equal to depth buffer
-  DepthTestFunc = CompareFunc_LessEqual     // Pass if closer or equal
-  DepthTestFunc = CompareFunc_Greater       // Pass if farther than depth buffer
+  DepthTestFunc = CompareFunc_LessEqual     // Pass if farther or equal
+  DepthTestFunc = CompareFunc_Greater       // Pass if closer than depth buffer (default)
   DepthTestFunc = CompareFunc_NotEqual      // Pass if not equal
-  DepthTestFunc = CompareFunc_GreaterEqual  // Pass if farther or equal
+  DepthTestFunc = CompareFunc_GreaterEqual  // Pass if closer or equal
   DepthTestFunc = CompareFunc_Always        // Always pass (ignores depth buffer)
   ```
 

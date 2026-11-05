@@ -8,6 +8,14 @@ To make use of FMOD events inside an FMOD sound bank, you first have to create a
 
 You can then add [sound events](fmod-event-component.md) to scenes via drag and drop of sound event assets from the asset browser.
 
+## Previewing Events
+
+The asset window lists all events in the sound bank with their name, length and type (*2D* or *3D*, *one-shot* or *persistent*). To play the selected event, use the *play* button below the list or double-click the event.
+
+The window reads the bank file directly, so the list is available without transforming the asset. The master and strings banks are loaded from the same folder as the sound bank file. Without a strings bank, events are listed by their GUID.
+
+Event parameters keep their default values during the preview. For listening to more elaborate events, you may need to use FMOD Studio directly. Events without a timeline have no known length, so the progress bar then only indicates that the event is playing.
+
 ## Asset Properties
 
 * `SoundBankFile`: The relative path (from any [data directory](../../projects/data-directories.md)) to the exported FMOD sound bank file.

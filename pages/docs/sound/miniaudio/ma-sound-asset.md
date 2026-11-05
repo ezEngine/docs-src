@@ -8,6 +8,12 @@ Sound assets are used by [MiniAudio sound components](ma-sound-component.md), wh
 
 You can instantiate sounds by dragging a sound asset from the asset browser into a scene. This will automatically create a [game object](../../runtime/world/game-objects.md) and attach a [sound component](ma-sound-component.md).
 
+## Preview
+
+The asset window plays the sound directly in the editor. The list shows the length, sample rate and channel count of each file, or that a file can't be read.
+
+The preview applies the random selection of the file, as well as `Loop` and the random volume and pitch, the same way the game does. It always plays non-positional, so properties such as `SoundSize` have no effect here. The `Group` isn't applied either.
+
 ## Asset Properties
 
 * `Files`: A list of sound files. Every time a sound gets played, a random sound file is chosen. Every sound asset has to have at least one such input file.

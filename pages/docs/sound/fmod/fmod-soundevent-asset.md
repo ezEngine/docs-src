@@ -6,6 +6,8 @@ You don't create sound event assets. Instead, when you transform a [sound bank a
 
 Sound event assets are *virtual assets*, they don't have a representation on disk. They mainly exist as a UI element, such that you can browse for and select them in the [sound event component](fmod-event-component.md).
 
+Opening a sound event asset opens the window of its [sound bank asset](fmod-soundbank-asset.md) with that event selected, where you can [preview](fmod-soundbank-asset.md#previewing-events) it.
+
 You can also instantiate sound events by dragging a sound event asset from the asset browser into a scene. This will automatically create a [game object](../../runtime/world/game-objects.md) and attach an [FMOD event component](fmod-event-component.md).
 
 ## See Also

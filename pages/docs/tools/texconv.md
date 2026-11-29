@@ -87,6 +87,7 @@ The most interesting options are listed below. More options are listed by `TexCo
 
 * `-type 2D` : The output will be a regular 2D image.
 * `-type Cubemap` : The output will be a cubemap image. Only supported for DDS output files. When this is specified, one can assemble the cubemap from 6 regular 2D input images.
+* `-type Volume` : The output will be a 3D (volume) image. Only supported for DDS and `.ezBinTexture3D` output files. The input is either a genuine volume image (a 3D DDS file or an Adobe CUBE `.cube` LUT), which is used at its original resolution, or a 2D image with the slices placed side by side horizontally.
 
 ### Image Compression
 
@@ -232,4 +233,4 @@ TexConv.exe -out D:/alpha-mask-only.dds -in0 D:/DiffuseAlpha.dds -r in0.a
 
 ## See Also
 
-* [Textures](../graphics/textures-overview.md)
+* [Textures](../graphics/textures/textures-overview.md)

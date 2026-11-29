@@ -26,7 +26,7 @@ Additionally you can add render pipelines to be used for certain use cases. For 
 
 ### Texture Assets
 
-This configuration specifies how to transform [texture assets](../graphics/textures-overview.md). At the moment it only allows you to clamp the maximum resolution.
+This configuration specifies how to transform [texture assets](../graphics/textures/textures-overview.md). At the moment it only allows you to clamp the maximum resolution.
 
 ### XR Config
 

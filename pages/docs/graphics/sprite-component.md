@@ -8,7 +8,7 @@ Although sprites have a world space size, their on-screen size is clamped to a m
 
 ## Component Properties
 
-* `Texture`: The [texture](textures-overview.md) to use.
+* `Texture`: The [texture](textures/textures-overview.md) to use.
 
 * `BlendMode`: How to blend the sprite with the background.
 
@@ -37,4 +37,4 @@ A sprite can play back an animation from a *spritesheet*, meaning a single textu
 * `OnFinishedAction`: What to do once the configured number of loops has been played. The component can delete itself, delete its entire owner object, or do nothing, in which case the sprite keeps displaying the last frame.
 ## See Also
 
-* [Textures](textures-overview.md)
+* [Textures](textures/textures-overview.md)

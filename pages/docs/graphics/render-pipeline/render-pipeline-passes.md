@@ -292,7 +292,7 @@ Converts high dynamic range (HDR) color values to display output. Combines expos
 * `MoodColor`, `MoodStrength`: Tints the entire image towards a mood color. Useful for time-of-day effects.
 * `Saturation`: Multiplier on color saturation. `1` = unchanged, `0` = greyscale.
 * `Contrast`: Adjusts the contrast of the final image.
-* `LUT1`, `LUT1Strength`, `LUT2`, `LUT2Strength`: Up to two 3D color lookup tables for color grading, each with a blend weight.
+* `LUT1`, `LUT1Strength`, `LUT2`, `LUT2Strength`: Up to two 3D color lookup tables for color grading, each with a blend weight. LUTs are [Texture 3D assets](../textures/texture-3d-asset.md), typically imported from `.cube` files.
 * `VignettingTexture`: Multiplied onto the image to darken edges.
 * `NoiseTexture`: Adds film-grain style noise to reduce color banding.
 

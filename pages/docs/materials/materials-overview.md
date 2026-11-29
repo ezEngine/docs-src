@@ -1,6 +1,6 @@
 # Materials
 
-*Materials* are used to define the visual properties of rendered objects. Materials specify what [shader](../graphics/shaders/shaders-overview.md) to use to render an object and they allow you to configure that shader. Most commonly you select which [textures](../graphics/textures-overview.md) to use. If the built-in shaders don't provide the look you need, you can also [create a custom shader](#creating-a-custom-shader). The most common use case for materials is through [meshes](../graphics/meshes/meshes-overview.md). Each sub-mesh can have its own material.
+*Materials* are used to define the visual properties of rendered objects. Materials specify what [shader](../graphics/shaders/shaders-overview.md) to use to render an object and they allow you to configure that shader. Most commonly you select which [textures](../graphics/textures/textures-overview.md) to use. If the built-in shaders don't provide the look you need, you can also [create a custom shader](#creating-a-custom-shader). The most common use case for materials is through [meshes](../graphics/meshes/meshes-overview.md). Each sub-mesh can have its own material.
 
 ![Material editor](media/material-editor.jpg)
 
@@ -131,5 +131,5 @@ For standard materials none of this is necessary, and for non-standard materials
 
 * [Visual Shaders](visual-shaders.md)
 * [Shader Templates](../graphics/shaders/shader-templates.md)
-* [Textures](../graphics/textures-overview.md)
+* [Textures](../graphics/textures/textures-overview.md)
 * [Meshes](../graphics/meshes/meshes-overview.md)

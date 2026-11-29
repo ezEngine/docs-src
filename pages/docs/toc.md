@@ -80,6 +80,7 @@
 ### [Creating a Render Pass](graphics/render-pipeline/creating-a-render-pass.md)
 ## Render To Texture
 ### [Render Target Activator Component (TODO)](graphics/render-to-texture/render-target-activator-component.md)
+### [Render Target Asset](graphics/render-to-texture/render-target-asset.md)
 ### [Render to Texture (TODO)](graphics/render-to-texture/render-to-texture.md)
 ## Shaders
 ### [Inverse Depth](graphics/shaders/inverse-depth.md)
@@ -91,8 +92,12 @@
 ### [Shader Templates](graphics/shaders/shader-templates.md)
 ### [Shaders](graphics/shaders/shaders-overview.md)
 ## [Sprite Component](graphics/sprite-component.md)
-## [Substance Textures](graphics/substance-textures.md)
-## [Textures](graphics/textures-overview.md)
+## Textures
+### [Textures](graphics/textures/textures-overview.md)
+### [Texture 2D Asset](graphics/textures/texture-2d-asset.md)
+### [Texture 3D Asset](graphics/textures/texture-3d-asset.md)
+### [Texture Cube Asset](graphics/textures/texture-cube-asset.md)
+### [Substance Textures](graphics/textures/substance-textures.md)
 # Materials
 ## [Materials](materials/materials-overview.md)
 ## [Surfaces](materials/surfaces.md)

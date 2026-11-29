@@ -32,7 +32,7 @@ In practice nearly all photos and textures that represent visual images are stor
 
 However, artificial textures like *normal maps*, *roughness textures* and pretty much all other textures that store calculated data, treat the pixel values as linear values.
 
-The GPU is capable of automatically converting sRGB values to linear space, as long as it knows that a texture holds such data. That's the reason why [textures](../graphics/textures-overview.md) have a *usage* parameter, where you need to select wether the texture contains *real colors* (e.g. a photo) or just *data* (e.g. roughness). This way, the GPU can take care of the conversion, and the shader code can then work with all values in linear space.
+The GPU is capable of automatically converting sRGB values to linear space, as long as it knows that a texture holds such data. That's the reason why [textures](../graphics/textures/texture-2d-asset.md#asset-properties) have a *usage* parameter, where you need to select wether the texture contains *real colors* (e.g. a photo) or just *data* (e.g. roughness). This way, the GPU can take care of the conversion, and the shader code can then work with all values in linear space.
 
 ## Color Classes in ezEngine
 

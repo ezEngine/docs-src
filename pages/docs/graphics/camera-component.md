@@ -59,7 +59,7 @@ To enable this mode, the `UsageHint` has to be set to `Render to Texture`. You a
 
 The `RenderTargetOffset` and `RenderTargetSize` allow you to render only to a part of the texture.
 
-Note that rendering to a texture involves additional steps. See the chapter about [render-to-texture (TODO)](render-to-texture/render-to-texture.md) for full instructions.
+Note that rendering to a texture involves additional steps. See the [render target asset](render-to-texture/render-target-asset.md#rendering-into-a-render-target) for full instructions.
 
 ## Component Properties
 

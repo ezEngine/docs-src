@@ -28,7 +28,7 @@ See the video below for an example:
 * `OcclusionDepthOffset`: Adjusts the occlusion sample depth in world space. Negative values will move towards the camera. This can be used to prevent self occlusion with the light source object.
 * `ApplyFog`: If enabled, fog is added on top of the flare.
 * `Elements`: Array of lens flare elements.
-    * `Texture`: The [texture](../graphics/textures-overview.md) to use.
+    * `Texture`: The [texture](../graphics/textures/textures-overview.md) to use.
     * `GreyscaleTexture`: Whether the given texture is a greyscale or color texture. If enabled, the texture's alpha channel is ignored entirely and the red channel is used for all colors. Thus if you have a single-color texture, which would usually show up red, this turns it into greyscale. For color textures that are already greyscale, this will only have an effect, if their alpha channel is not entirely white. In this case choose whatever looks best.
     * `Color`: A tint color.
     * `ModulateByLightColor`: Modulates the element's color by the light color and intensity if the component is linked to a light component.

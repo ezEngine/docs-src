@@ -56,7 +56,7 @@ This section defines which parameters are exposed on a material in the editor. T
 
 * **Material constants**: These must match the name used in `MATERIALCONSTANTS` exactly. The type changes from the macro name to the HLSL name, e.g. `FLOAT1(MaskThreshold);` becomes `float MaskThreshold @Default(0.25);`.
 
-* **Textures**: Both `Texture2D` and `TextureCube` are supported, using the same syntax as HLSL texture declarations.
+* **Textures**: `Texture2D`, `TextureCube` and `Texture3D` are supported, using the same syntax as HLSL texture declarations.
 
 Parameters support the following attributes:
 

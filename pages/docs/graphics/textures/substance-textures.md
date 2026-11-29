@@ -1,10 +1,10 @@
 # Substance Textures
 
-EZ has support for [Substance Designer](https://www.adobe.com/products/substance3d-designer.html) textures. This is provided through the *Substance* plugin. Once you [enable the plugin](../projects/plugin-selection.md), the *Substance Package* asset type is available.
+EZ has support for [Substance Designer](https://www.adobe.com/products/substance3d-designer.html) textures. This is provided through the *Substance* plugin. Once you [enable the plugin](../../projects/plugin-selection.md), the *Substance Package* asset type is available.
 
 This asset type allows you to reference a `*.sbs` file. Then you can define which *graphs* to import from the SBS file.
 
-The outputs of the substance material are made available as *Substance Texture* assets. These can be referenced anywhere, where any other [2D texture](textures-overview.md) could be used.
+The outputs of the substance material are made available as *Substance Texture* assets. These can be referenced anywhere, where any other [2D texture](texture-2d-asset.md) could be used.
 
 > **Note:**
 >

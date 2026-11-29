@@ -26,7 +26,7 @@ The cursor is drawn on top of everything else, even while no [world](../runtime/
 
 | Member | Description |
 |--------|-------------|
-| `m_sCursor` | Which image to display. This is the GUID or the path of either a [texture](../graphics/textures-overview.md) or a [material](../materials/materials-overview.md) asset. An empty string means that no custom cursor is used. |
+| `m_sCursor` | Which image to display. This is the GUID or the path of either a [texture](../graphics/textures/textures-overview.md) or a [material](../materials/materials-overview.md) asset. An empty string means that no custom cursor is used. |
 | `m_fSize` | Scales the size of the cursor image. |
 | `m_vHotspot` | The point of the image that sits exactly on the mouse position, in normalized coordinates. `(0,0)` is the top-left corner, `(0.5,0.5)` the center. This is also the pivot around which the rotation is applied. |
 | `m_vUvTopLeft` / `m_vUvBottomRight` | The sub-rectangle of the image to display. Use this for texture atlases and animated cursors. |

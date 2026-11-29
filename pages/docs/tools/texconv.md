@@ -116,6 +116,12 @@ The `-usage` option specifies the purpose of the output and thus tells TexConv w
 
 * `-usage NormalMap_Inverted` : The output is a tangent-space normal map with Y pointing in the opposite direction than the input.
 
+* `-usage BumpMap` : The input is a greyscale height map, which is converted to a normal map.
+
+* `-usage ConeMap` : The input is a height map (red channel, white = top). The output stores the height in red and the relaxed cone ratio in green, for [parallax mapping](../materials/materials-overview.md#parallax-mapping). Only supported for 2D textures. Computing the cone ratios takes seconds to minutes, depending on resolution and content.
+
+* `-usage ConeMapFast` : Same output as `ConeMap`, but computed with a faster, more conservative test. The cones are narrower, especially for noisy height maps, so the shader needs more steps for the same quality.
+
 ### Image Rescaling
 
 * `-minRes 64` : Specifies the minimum resolution of the output. If the input image is smaller, it will get upscaled.

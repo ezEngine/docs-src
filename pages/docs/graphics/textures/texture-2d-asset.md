@@ -13,6 +13,8 @@ The *Texture 2D* asset is the most common texture type. It is created from one o
 * **Normal Map:** For textures that represent normal maps.
 * **Normal Map (Inverted):** For normal maps that use a different convention for the direction vectors.
 * **Bump Map:** For greyscale textures that represent height values, which should be converted to a normal map.
+* **Conemap:** For height maps (red channel, white = top) that are used for [parallax mapping](../../materials/materials-overview.md#parallax-mapping). The output stores the height in the red channel and the relaxed cone ratio in the green channel. Computing the cone ratios is expensive, it takes seconds for a 512x512 texture and can take minutes for 2048x2048, depending on the content. Only supported for 2D textures. With *Strong Compression* the result uses BC5 compression, otherwise it is stored uncompressed, since the cone ratios are sensitive to compression errors.
+* **Conemap (Fast):** Same output as *Conemap*, but the cone ratios are computed with a faster, more conservative test. It can be up to 10x faster, but the cones are narrower, especially for noisy height maps. Narrower cones need more steps in the shader for the same quality.
 
 **Mipmaps:** This property allows you to choose whether the texture should have *mipmaps* and what algorithm to use for generating them. Unless you have a very special use case, mipmaps should always be enabled. The *Kaiser* filter usually gives slightly better results than the *Linear* filter.
 

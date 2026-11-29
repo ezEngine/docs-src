@@ -83,13 +83,23 @@ For testing transparent materials it may be useful to create an object in a scen
 
 **UseEmissiveTexture:** If enabled, the *Emissive Texture* is used to define per pixel where the material will *glow*. This is multiplied with the *EmissiveColor*, so make sure that is not set to black (its default).
 
-**UseHeightTexture:** If enabled, a *Height Texture* (also called a heightmap) is used to apply *Parallax Occlusion Mapping (POM)*. This technique offsets texture coordinates based on the viewing angle and the stored height values, giving flat surfaces an apparent depth without additional geometry. All other textures (base color, normal, roughness, etc.) are sampled from the offset coordinates, so the entire surface appears to have relief.
+**Parallax Mapping:** If enabled, the *ConeMapTexture* is used to apply parallax mapping (relaxed cone step mapping). This technique offsets texture coordinates based on the viewing angle and the stored height values, giving flat surfaces an apparent depth without additional geometry. All other textures (base color, normal, roughness, etc.) are sampled from the offset coordinates, so the entire surface appears to have relief. See [Parallax Mapping](#parallax-mapping) below for details.
 
-The height texture should store height values in the red channel. Brighter values represent raised areas, darker values represent recessed areas.
+**ConeMapTexture:** The cone map used for parallax mapping. A plain height map can't be used here, it has to be converted into a cone map first.
 
-**HeightScale:** Controls the strength of the parallax effect. The range is `-0.3` to `0.3`, with a default of `0.05`. Negative values invert the depth direction. Larger absolute values produce a stronger apparent depth but can introduce artifacts at grazing angles.
+**HeightScale:** Controls the depth of the relief. The range is `0` to `0.3`, with a default of `0.05`. The value is relative to the size of one UV unit on the mesh (see below). Larger values produce a stronger apparent depth but can introduce artifacts at grazing angles.
 
-**PomMaxSteps:** The maximum number of raymarching iterations used to resolve the parallax offset. Higher values produce more accurate results at grazing angles but increase the per-pixel cost. The range is `4` to `64`, with a default of `16`.
+**HeightOffset:** Moves the surface plane of the mesh into the height map. At `0` (the default) the brightest values of the height map are at the surface and everything else is recessed. At `0.5` mid grey lies at the surface, so brighter areas stick out in front of the polygon and darker areas are recessed. The range is `0` to `1`.
+
+**PomMaxSteps:** The maximum number of cone steps used to find the intersection with the height field. Higher values produce more accurate results at grazing angles but increase the per-pixel cost. The range is `4` to `64`, with a default of `16`.
+
+### Parallax Mapping
+
+Parallax mapping requires a *cone map*. A cone map is created from a regular height map (red channel, white = top) by importing it as a [Texture 2D asset](../graphics/textures/texture-2d-asset.md) with the *Usage* set to *Conemap* or *Conemap (Fast)*. Importing a texture as a *Height Map Texture* selects *Conemap* automatically. The resulting texture stores the height in the red channel and the cone ratio in the green channel.
+
+![Parallax Occlusion Mapping](media/pom.jpg)
+
+When parallax mapping is enabled, the shader writes the depth of each pixel, so the relief intersects correctly with other geometry, and the shifted position is used for lighting. This applies to shadow maps as well. Parallax mapping adds per-pixel cost to every pass that renders the object, so only enable it where the relief is visible.
 
 ### Occlusion Textures
 

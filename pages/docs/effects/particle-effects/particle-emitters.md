@@ -40,6 +40,8 @@ This emitter type only spawns new particles when the particle effect is moved fo
 
 **SpawnCountScaleParam:** See the [burst emitter](#burst-emitter).
 
+**MaxParticles:** How many particles of this system can be alive at the same time. How many particles the emitter spawns per second depends on how fast the effect moves, which the engine cannot know in advance. When this is 0, the engine estimates the count, which can be too low for fast effects. Then the system is full and new particles are not spawned until old ones die. For a fast effect, set this to the spawn count per second at full speed times the particle lifetime.
+
 <video src="media/distance-emitter.webm" width="500" height="500" autoplay loop></video>
 
 ## OnEvent Emitter

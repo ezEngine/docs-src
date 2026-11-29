@@ -25,6 +25,12 @@ The *particle effect component* is used to instantiate and control particle effe
 
 **Parameters:** If the chosen effect exposed [effect parameters](particle-effects-overview.md#effect-parameters), they will be listed here and can be modified.
 
+## Scaling an Effect
+
+The uniform scale of the owner game object scales the whole effect: particle sizes, spawn positions, start speeds and the speeds of the *velocity* and *move* behaviors, so the effect looks the same, only larger or smaller. With a non-uniform scale, the largest axis is used. Forces such as gravity and wind are not scaled.
+
+Child effects that are spawned by the *effect* particle type currently do not get the scale.
+
 ## See Also
 
 

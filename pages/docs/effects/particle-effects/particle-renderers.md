@@ -98,6 +98,11 @@ This renderer visualizes each particle using a [mesh](../../graphics/meshes/mesh
 
 **Tint Color Param:** An optional [effect parameter](particle-effects-overview.md#effect-parameters) name. If set, the parameter is used to tint the color of the meshes.
 
+**Orientation:** How each mesh is oriented.
+
+* **Random:** The mesh keeps the orientation it has in the mesh asset. A rotation speed or rotation offset, for example from a [rotation speed initializer](particle-initializers.md#rotation-speed-initializer), rotates it around a random axis per particle.
+* **EmitterDir:** The Z axis of the mesh points into the Z direction that the effect has when the particle spawns, and the particle keeps this orientation. A rotation speed or rotation offset rotates the mesh around this axis. Use this, for example, for rings that a projectile leaves behind on its path: model the ring around the Z axis and let the effect's Z axis point into the flight direction. How the mesh is turned around this axis is not defined, thus author such meshes to be symmetric around the Z axis.
+
 <video src="media/mesh-renderer.webm" width="500" height="500" autoplay loop></video>
 
 ## Light Renderer

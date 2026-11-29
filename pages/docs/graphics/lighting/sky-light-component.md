@@ -8,7 +8,7 @@ The *skylight component* illuminates the entire scene, similar to the [ambient l
 
 ![Skylight](media/skylight.jpg)
 
-The image above shows some objects lit only with the skylight component. Here the scene uses a [skybox](../../effects/sky.md) with blue sky, which is why the objects appear with a slightly blue tint.
+The image above shows some objects lit only with the skylight component. Here the scene uses a [skybox](../../effects/sky/skybox-component.md) with blue sky, which is why the objects appear with a slightly blue tint.
 
 ## Skylight vs. Ambient Light Component
 
@@ -36,7 +36,7 @@ The image below shows the `ShowDebugInfo` mode. Here the skylight component visu
 
 > **Important:**
 >
-> When you insert the skylight into the scene, it will override existing ambient lighting, and your scene may turn black. That's because no object in the scene is yet contributing to the skylight. You need to add the proper tag on your [sky](../../effects/sky.md) to get the desired illumination.
+> When you insert the skylight into the scene, it will override existing ambient lighting, and your scene may turn black. That's because no object in the scene is yet contributing to the skylight. You need to add the proper tag on your [sky](../../effects/sky/sky.md) to get the desired illumination.
 
 ## Component Properties
 
@@ -45,7 +45,7 @@ The image below shows the `ShowDebugInfo` mode. Here the skylight component visu
 * `Intensity`: This allows you to adjust the intensity of the applied ambient light.
 * `SpecularIntensity`: Controls the brightness of specular reflections from the skylight. Use this to reduce overly bright reflections from the environment. Note that in most cases, proper [reflection probe](reflection-probe-components.md) placement is the preferred approach to control reflections, but this property provides a quick way to adjust skylight reflection brightness when needed.
 * `Saturation`: With a saturation of 1, the color of the sky is applied exactly as it is to the scene. Often this would result in too colorful lighting, for example a strong blue hue. By reducing saturation, the light will become more monochrome. In the image at the top, saturation was set to 0.4 to reduce the blue tint from the sky. 
-* `IncludeTags`, `ExcludeTags`: These [tags](../../projects/tags.md) define which objects in the scene are used to compute the skylight. Make sure that the object that renders your [sky](../../effects/sky.md) has this include tag set. This is the same mechanism as used in the [camera component](../camera-component.md).
+* `IncludeTags`, `ExcludeTags`: These [tags](../../projects/tags.md) define which objects in the scene are used to compute the skylight. Make sure that the object that renders your [sky](../../effects/sky/sky.md) has this include tag set. This is the same mechanism as used in the [camera component](../camera-component.md).
 * `NearPlane`, `FarPlane`: Camera settings used when the lighting is captured from the scene. If `NearPlane` is set to `Auto`, a value is computed automatically from the `FarPlane`.
 * `ShowDebugInfo`: If enabled, a sphere with a preview of the sky image is rendered at the position of the skylight object. Use this to check whether all desired objects contribute to the skylight. Above the sphere will be a stack of other spheres that showcase the reflection with increased roughness.
 

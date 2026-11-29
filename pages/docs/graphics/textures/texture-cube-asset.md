@@ -1,6 +1,6 @@
 # Texture Cube Asset
 
-A *Texture Cube* asset is a cubemap: six square images that form the faces of a cube. Cubemaps are sampled with a direction instead of texture coordinates. They are mostly used for [sky boxes](../../effects/sky.md#skybox-component), but materials can also reference them through `TextureCube` parameters (see [MATERIALPARAMETER](../shaders/shader-material-sections.md#materialparameter)).
+A *Texture Cube* asset is a cubemap: six square images that form the faces of a cube. Cubemaps are sampled with a direction instead of texture coordinates. They are mostly used for [sky boxes](../../effects/sky/skybox-component.md), but materials can also reference them through `TextureCube` parameters (see [MATERIALPARAMETER](../shaders/shader-material-sections.md#materialparameter)).
 
 <!-- TODO: screenshot of a cubemap asset -->
 
@@ -33,5 +33,5 @@ The properties *Usage*, *Mipmaps*, *Compression*, *HdrExposureBias* and *Filteri
 ## See Also
 
 * [Textures](textures-overview.md)
-* [Sky](../../effects/sky.md)
+* [Sky](../../effects/sky/sky.md)
 * [TexConv](../../tools/texconv.md)

@@ -193,7 +193,10 @@
 ## Ropes
 ### [Fake Rope Component](effects/ropes/fake-rope-component.md)
 ### [Rope Render Component](effects/ropes/rope-render-component.md)
-## [Sky](effects/sky.md)
+## Sky
+### [Sky](effects/sky/sky.md)
+### [Skybox Component](effects/sky/skybox-component.md)
+### [Atmospheric Scattering Component](effects/sky/atmospheric-scattering-component.md)
 ## Wind
 ### [Simple Wind Component](effects/wind/simple-wind-component.md)
 ### [Wind](effects/wind/wind-overview.md)

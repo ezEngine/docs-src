@@ -30,7 +30,7 @@ This allows fog to be changed dynamically, for example depending on which area o
 
 ## See Also
 
-* [Sky](sky.md)
+* [Sky](sky/sky.md)
 * [Lighting](../graphics/lighting/lighting-overview.md)
 * [Particle Effects](particle-effects/particle-effects-overview.md)
 * [Volume Sampler Component](../gameplay/volume-sampler-component.md)

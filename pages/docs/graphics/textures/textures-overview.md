@@ -3,7 +3,7 @@
 Textures come in multiple forms, each represented by its own [asset](../../assets/assets-overview.md) type:
 
 * [Texture 2D](texture-2d-asset.md): Regular 2D textures and 2D texture arrays created from image files. This is the most common type.
-* [Texture Cube](texture-cube-asset.md): Cubemaps, mostly used for [sky boxes](../../effects/sky.md) and special effects.
+* [Texture Cube](texture-cube-asset.md): Cubemaps, mostly used for [sky boxes](../../effects/sky/sky.md) and special effects.
 * [Texture 3D](texture-3d-asset.md): Volume textures, used for volumetric data and for color grading lookup tables.
 * [Render Target](../render-to-texture/render-target-asset.md): 2D textures that are filled by rendering into them at runtime, for [render-to-texture (TODO)](../render-to-texture/render-to-texture.md).
 * [Substance Texture](substance-textures.md): 2D textures generated from the graphs of a Substance Designer `.sbs` file. Requires the *Substance* plugin and a local Substance Designer installation.
@@ -14,7 +14,7 @@ Solid color textures don't need an asset either. Wherever a 2D texture is refere
 
 When the source texture comes from a file, you can create a texture asset for that file by [importing](../../assets/import-assets.md) it. Otherwise you need to create the respective asset [document](../../editor/editor-documents.md) manually, for example for render targets.
 
-Textures are most often referenced by [materials](../../materials/materials-overview.md). Texture assets only specify how source files are imported and combined, they don't define rendering behavior. Therefore most components don't use textures directly, but rather use materials, which configure the overall rendering, unless the component in question already sets up the rendering itself, such as the [SkyBox component](../../effects/sky.md#skybox-component).
+Textures are most often referenced by [materials](../../materials/materials-overview.md). Texture assets only specify how source files are imported and combined, they don't define rendering behavior. Therefore most components don't use textures directly, but rather use materials, which configure the overall rendering, unless the component in question already sets up the rendering itself, such as the [SkyBox component](../../effects/sky/skybox-component.md).
 
 ## Texture Asset Editor
 
@@ -51,6 +51,6 @@ The maximum resolution at which textures are stored can also be limited per [ass
 * [Substance Textures](substance-textures.md)
 * [Materials](../../materials/materials-overview.md)
 * [Color Gradients](../../animation/common/color-gradients.md)
-* [Sky](../../effects/sky.md)
+* [Sky](../../effects/sky/sky.md)
 * [Color Spaces](../../appendix/color-spaces.md)
 * [TexConv](../../tools/texconv.md)

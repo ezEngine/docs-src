@@ -1,6 +1,6 @@
 # Debug Rendering
 
-The rendering in EZ is optimized to handle large and complex data efficiently. However, to achieve this you must implement certain patterns, and to get started a non-trivial amount of code is involved. To visualize simple things, the `ezDebugRenderer` is provided. This class allows you to quickly add debug visualizations to your game, with just a few lines of code.
+The rendering in EZ is optimized to handle large and complex data efficiently. However, to achieve this you must implement certain patterns, and to get started a non-trivial amount of code is involved. To visualize simple things, the `ezDebugRenderer` is provided. It allows you to quickly add debug visualizations to your game, with just a few lines of code.
 
 This interface is also (partially) available through [AngelScript](../custom-code/angelscript/angelscript-overview.md).
 
@@ -8,7 +8,7 @@ This interface is also (partially) available through [AngelScript](../custom-cod
 
 ## Usage
 
-The `ezDebugRenderer` class has a number of static functions that you can call from any thread and at any time. The debug renderer gathers all requests and renders them at a specific point in the frame. Afterwards all requests are cleared and you must resubmit the same calls in the next frame, if you want it to appear again.
+The `ezDebugRenderer` namespace has a number of functions that you can call from any thread and at any time. The debug renderer gathers all requests and renders them at a specific point in the frame. Afterwards all requests are cleared and you must resubmit the same calls in the next frame, if you want it to appear again.
 
 ### Render Context
 
@@ -35,13 +35,23 @@ The debug renderer allows you to render arbitrary lines and triangles. For conve
 * 2D info text (screenspace, automatically placed non-overlapping)
 * 3D text (3D location, fixed size and always facing the camera)
 
+### Line Thickness
+
+All functions that render 3D lines take a line thickness right after the line color. A thickness of `0` renders one pixel wide lines. A larger value renders the lines with that width in pixels and round caps, so connected segments join without gaps. The width is multiplied with the display scale (`ezRenderWorld::GetDisplayScale()`) and the render scale of the view, so it looks the same on high DPI displays and with a lowered render scale. Thick lines support transparency and `DrawLinesOccluded()`.
+
+2D lines are always one pixel wide.
+
+### Custom Shapes
+
+`ezDebugShapes` (`RendererCore/Debug/DebugShapes.h`) contains the functions that generate the lines (`AppendLine...()`) and triangles (`AppendSolid...()`) of the built-in shapes, as well as arcs and circles as building blocks for round shapes. Use them together with `ezDebugRenderer::DrawLines()`, `ezDebugRenderer::DrawSolidTriangles()` or `ezDebugRenderer::AddPersistentLines()` to combine shapes, render them persistently or build new ones. Since `ezDebugRenderer` is a namespace, your own code can add functions to it.
+
 ### Shading
 
 The debug renderer always uses a fullbright shading model. No lighting is ever applied to debug geometry. In fact, most geometry simply has a color, and only some functions allow you to choose a texture.
 
 ### Text Size
 
-Text size is given in pixels, which means text will appear very small or very large on displays with different resolutions. The [CVar](cvars.md) `cvar_DebugTextScale` is used to scale debug text sizes. The same can be done through `ezDebugRenderer::SetTextScale()`. Use this to adjust debug text sizes as needed. The editor automatically sets this value to adjust for different resolutions.
+Text size is given in pixels. It is multiplied with the display scale (`ezRenderWorld::GetDisplayScale()`) and the [CVar](cvars.md) `App.TextScale`, which can be used to adjust debug text sizes as needed. `ezDebugRenderer::GetTextScale()` returns the combined factor.
 
 ## Example
 
@@ -52,7 +62,7 @@ The following code snippet is sufficient to render a wireframe sphere at the loc
 <!-- BEGIN-DOCS-CODE-SNIPPET: debugrender-sphere -->
 ```cpp
 ezBoundingSphere sphere = ezBoundingSphere::MakeFromCenterAndRadius(ezVec3::MakeZero(), m_fSize);
-ezDebugRenderer::DrawLineSphere(GetWorld(), sphere, m_Color, ownerTransform);
+ezDebugRenderer::DrawLineSphere(GetWorld(), sphere, m_Color, 0.0f, ownerTransform);
 ```
 <!-- END-DOCS-CODE-SNIPPET -->
 

@@ -61,7 +61,8 @@ Two things make the world visibly appear piece by piece after the loading screen
 These things about the [project export](project-export.md) matter for a final package:
 
 * The export always writes `.bat` files for starting the game. For a package that is distributed to players, these are usually not wanted, since the executable can be started directly. To delete them automatically, use a [post-export script](project-export.md#post-export-script).
-* The `ProjectBinaries.ezExportFilter` and `ProjectData.ezExportFilter` files in your project folder control which files end up in the package. Besides the core engine DLLs, the DLLs of all selected engine plugins are exported, whether the game actually uses them or not, so this is the place to remove the ones that you don't need.
+* The `ProjectBinaries.ezExportFilter` and `ProjectData.ezExportFilter` files in your project folder control which files end up in the package. Besides the core engine DLLs, the DLLs of all selected engine plugins, and of the plugins that those require, are exported, whether the game actually uses them or not, so this is the place to remove the ones that you don't need.
+* By default all assets are exported, including unused ones. To reduce the size of the package, [export only the used assets](project-export.md#exporting-only-used-assets).
 
 ## See Also
 

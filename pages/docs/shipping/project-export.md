@@ -26,7 +26,7 @@ In case there were any issues, they are written to the log widget.
 
 If the project has its own game executable, which the [C++ project generation](../custom-code/cpp/cpp-project-generation.md) sets up, a single `.bat` file for launching that executable is created. The executable is also added to the exported binaries automatically, and [ezPlayer](../tools/player.md) is not exported in this case.
 
-Otherwise the export generates one `.bat` file for every scene in your project. These scripts launch the respective scene with [ezPlayer](../tools/player.md).
+Otherwise the export generates one `.bat` file for every exported scene. These scripts launch the respective scene with [ezPlayer](../tools/player.md).
 
 ## Post-Export Script
 
@@ -82,9 +82,39 @@ Each line in the file represents one file path pattern:
 >
 > For inspiration how to use these path patterns, see the files `Data\Base\CommonData.ezExportFilter` and `Data\Base\CommonBinaries.ezExportFilter`.
 
+### Exporting only Used Assets
+
+By default, every [asset](../assets/assets-overview.md) that passes the filters is exported, whether the game uses it or not. To export only the assets that are in use, add a file named `ProjectRoots.ezExportFilter` to your project directory:
+
+```
+#include <CommonRoots.ezExportFilter>
+
+[INCLUDE]
+
+// additional assets to export
+```
+
+The export then starts with these *root* assets:
+
+* All scenes that pass the filter in `ProjectData.ezExportFilter`.
+* All assets whose GUID appears as text in an exported file that is not an asset itself, for example in a DLL or a config file.
+* All assets that are listed in the **[INCLUDE]** section of `ProjectRoots.ezExportFilter`. Each line is either a file path pattern, as described above, or the GUID of an asset, such as `{ 6ef63095-32fb-4814-b518-a79fa3a1dabf }`. The export logs a warning for every line that doesn't match any asset. The **[EXCLUDE]** section has no effect in this file.
+
+All assets that the root assets depend on, directly or indirectly, are exported as well. This includes assets whose GUID is only mentioned in the code of a script asset, for example an [AngelScript](../custom-code/angelscript/angelscript-overview.md) that spawns a prefab. Everything else is skipped. Files that are not assets, such as shaders, are not affected.
+
+The included file `CommonRoots.ezExportFilter` lists the assets that the engine itself loads by path, so you should always keep that line.
+
+If your code loads an asset by its path, or with a GUID that it puts together at runtime, the export can't detect this, and you have to list the asset yourself. The export log mentions every asset that was skipped, including its size. Check there first, if something is missing in the exported game.
+
+An asset that `ProjectData.ezExportFilter` excludes is never exported, even if it is in use or listed as a root. If it is in use, the export log mentions it.
+
+> **Tip:**
+>
+> Test scenes often reference many assets that the final game doesn't need. Exclude such scenes in `ProjectData.ezExportFilter`, so that the assets that only they use are skipped as well.
+
 ## Limitations
 
-* Which DLLs are exported is not determined by analyzing what the game actually uses. The core engine DLLs listed in `CommonBinaries.ezExportFilter` are always included, plus the DLLs of the [engine plugins](../projects/plugin-selection.md) that are selected for the project, along with the dependencies their plugin bundles declare. Edit your `ProjectBinaries.ezExportFilter` to add or remove files.
+* Which DLLs are exported is not determined by analyzing what the game actually uses. The core engine DLLs listed in `CommonBinaries.ezExportFilter` are always included, plus the DLLs of the [engine plugins](../projects/plugin-selection.md) that are selected for the project and of all plugins that those require, along with the dependencies their plugin bundles declare. Edit your `ProjectBinaries.ezExportFilter` to add or remove files.
 * The exported package contains no [shader cache](polishing-your-game.md), so shaders are compiled on the machine of every player, during the first launch.
 
 ## See Also

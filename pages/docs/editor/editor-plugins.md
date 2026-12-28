@@ -97,6 +97,7 @@ PluginInfo
   string %RuntimePlugins{"ezPretzelPlugin"}
   
   // List of bundles (without path or extension) that are always needed for this bundle to work.
+  // These are loaded and exported together with this bundle, even if the user didn't select them.
   string %RequiredPlugins{}
   
   // List of additional files that need to be shipped for the plugin to work right (usually other DLLs).

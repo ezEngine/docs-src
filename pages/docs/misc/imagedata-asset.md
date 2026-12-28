@@ -4,8 +4,15 @@ The *image data asset* references an image file (png, jpg, etc). However, contra
 
 For example the [heightfield component](../terrain/heightfield-component.md) uses an image data asset to determine the height of each vertex by reading it from an image file.
 
-## See Also
+## Precision
 
+Images with more than 8 bits per channel keep their precision. For heightmaps, prefer such a source image, since the 256 distinct values of an 8 bit image can show up as visible steps in the terrain. Suitable file formats are 16 bit PNG and EXR.
+
+> **Note:**
+>
+> 16 bit PNG files only keep their precision when the asset is transformed on Windows. On Linux they are read with 8 bits per channel, use EXR there instead.
+
+## See Also
 
 * [Textures](../graphics/textures/textures-overview.md)
 * [Heightfield Component](../terrain/heightfield-component.md)

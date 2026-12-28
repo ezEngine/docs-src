@@ -6,7 +6,7 @@ The *HeightfieldComponent* can be used for simple, heightmap based terrain, as w
 
 ![Rubble](media/heightfield-rubble.jpg)
 
-The heightfield component uses an [ImageData asset](../misc/imagedata-asset.md) to get the height information. Consequently, the heightmap image has to be imported as such an asset type.
+The heightfield component uses an [ImageData asset](../misc/imagedata-asset.md) to get the height information. Consequently, the heightmap image has to be imported as such an asset type. Use an image with more than 8 bits per channel to [prevent visible steps](../misc/imagedata-asset.md#precision).
 
 ## Collision Mesh
 

@@ -4,9 +4,7 @@
 
 There are different ways that occlusion culling can be implemented. EZ uses a *software rasterizer* to render *occluder geometry* to an offscreen buffer. For every object that is then supposed to get rendered by the GPU, it can quickly cross-check with the offscreen buffer, whether the object would be fully occluded, and if so, rendering is skipped.
 
-> **IMPORTANT!**
->
-> Occlusion culling is currently only available on Windows machines with CPUs that support the AVX instruction set. If not available, the occlusion culling optimization step is simply skipped.
+Occlusion culling is available on all platforms. It can be switched off with the [CVar](../debugging/cvars.md) `Spatial.Occlusion.Enable`, for example to check whether a rendering problem is caused by it.
 
 Without occlusion culling, an object that is behind a wall, will be rendered. We can observe this by making a transparent wall:
 
@@ -32,7 +30,21 @@ Use the [CVar](../debugging/cvars.md) `Spatial.Occlusion.VisView` to enable a sc
 
 ![Occlusion buffer](media/occlusion-view.jpg)
 
-This allows you to inspect whether occluders are well placed.
+This allows you to inspect whether occluders are well placed. Close occluders are displayed brighter than distant ones. The CVar `Spatial.Occlusion.ReadbackFarDistance` sets the distance at which they appear black. Areas that are not covered by any occluder are transparent.
+
+### Occluder Limits
+
+Only occluders close to the camera are used. `Spatial.Occlusion.FarPlane` specifies up to which distance occluders are considered. Of those, the closest ones are rasterized first, until the number in `Spatial.Occlusion.MaxOccluders` is reached. Occluders that are hidden behind other occluders are skipped and don't count towards this limit.
+
+### Statistics
+
+In development builds, these [stats](../debugging/stats.md) are available in [ezInspector](../tools/inspector.md):
+
+* `Occlusion/RasterizeObjects (ms)`: The CPU time spent on rasterizing occluders.
+* `Occlusion/Visible Objects`: How many objects passed the occlusion test.
+* `Occlusion/Occluded Objects`: How many objects were culled, because they are occluded.
+
+The values are summed up across all views that are rendered in a frame.
 
 ### Best Practices
 

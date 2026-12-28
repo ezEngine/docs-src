@@ -196,6 +196,14 @@ Compile switch: **EZ_3RDPARTY_LUA_SUPPORT**
 
 The Lua scripting language. Can be used directly or through ezLuaWrapper for easier access to common functionality. Non-essential for EZ, only the ingame console interpreter would stop working without it.
 
+## Masked Occlusion Culling
+
+Link: [https://github.com/GameTechDev/MaskedOcclusionCulling](https://github.com/GameTechDev/MaskedOcclusionCulling)
+
+Compile switch: None
+
+A software rasterizer for depth buffers. Used by ezRasterizerView for [occlusion culling](../performance/occlusion-culling.md).
+
 ## meshoptimizer
 
 Link: [https://github.com/zeux/meshoptimizer](https://github.com/zeux/meshoptimizer)

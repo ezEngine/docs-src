@@ -52,7 +52,14 @@ For project wide FMOD settings, go to *Project > Plugin Settings > FMOD Project 
 
 The most important thing to configure here is to choose the **Masterbank** file. For what a master sound bank is, please refer to the FMOD documentation. If you haven't created any sound banks yet, you should start by creating an FMOD Studio project and come back when you have exported a master bank.
 
-The other options are best left at their default values. See the FMOD documentation for details.
+The other options can usually be left at their default values:
+
+* `Speaker Mode`: Must be identical to what is configured in FMOD Studio for this platform.
+* `Virtual Channels`: The maximum number of sounds that can play at the same time, including inaudible ones. FMOD stops sounds beyond this limit, so if sounds get cut off or go missing in scenes with many sound sources, increase this value. The default is 256.
+* `Software Channels`: The maximum number of sounds that are mixed at the same time. When more sounds are playing, the least important ones become *virtual*, meaning they keep playing but are not audible. Lower values reduce the CPU cost. The default is 64.
+* `Sampler Rate`: The output sample rate. Use 0 for the FMOD default.
+
+Sounds that are too quiet to be heard become virtual automatically. They don't need to be mixed, but still count towards the `Virtual Channels` limit.
 
 Once you have these things set up, you can create your first [sound bank asset](fmod-soundbank-asset.md), through which you get FMOD sound data into the engine.
 

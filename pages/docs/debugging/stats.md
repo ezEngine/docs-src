@@ -22,7 +22,7 @@ Stats are very useful to give an insight into data that is otherwise hidden. The
 
 ## ezInspector
 
-Stats appear in a tree structure. You can mark certain stats as 'favorites' using the checkmarks. Using the context menu, you can assign a stat to one of ten graphs, where its value will be plotted over time. Make sure to adjust the graph's min and max value range.
+Stats appear in a tree structure. You can mark certain stats as 'favorites' using the checkmarks. Using *Show in* from the context menu, you can assign a stat to one of ten graphs, where its value will be plotted over time. The value range of a graph adjusts automatically.
 
 ![ezInspector stats](media/inspector-stats.png)
 
